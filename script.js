@@ -25,7 +25,7 @@ function render(){
  $("pager").innerHTML=pages>1?`<button data-d="-1" aria-label="Anterior" ${page===1?'disabled':''}>←</button><span>${page} de ${pages}</span><button data-d="1" aria-label="Siguiente" ${page===pages?'disabled':''}>→</button>`:"";
 }
 // Scroll suave y lento con efecto (en vez de saltar de una)
-const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const reduce=false;
 function smoothTo(y,d=1500){
  if(reduce){scrollTo(0,y);return}
  const s=scrollY,dy=y-s,t0=performance.now(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -44,7 +44,31 @@ function open(i){
  $("modal").hidden=false;
 }
 $("cats").onclick=e=>{if(e.target.dataset.c){cur=e.target.dataset.c;page=1;$("grid").classList.add("go");render()}};
-$("pager").onclick=e=>{const d=e.target.dataset.d;if(d){page+=+d;$("grid").classList.add("go");// Botón de WhatsApp: se arrastra a cualquier lado; un toque simple abre el chat
+$("pager").onclick=e=>{const d=e.target.dataset.d;if(d){page+=+d;$("grid").classList.add("go");render();smoothTo($("cats").getBoundingClientRect().top+scrollY-70,900)}};
+$("grid").onclick=e=>{const c=e.target.closest(".card");if(c)open(c.dataset.i)};
+$("grid").onkeydown=e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)open(c.dataset.i)}};
+$("close").onclick=()=>$("modal").hidden=true;
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").hidden=true};
+document.onkeydown=e=>{if(e.key==="Escape")$("modal").hidden=true};
+document.querySelectorAll(".wa").forEach(a=>a.href=wa("Hola! Quiero hacer una consulta."));
+// El video se va tapando: el contenido del hero se desvanece y el catálogo sube encima
+const hi=document.querySelector(".hero-in");
+addEventListener("scroll",()=>{hi.style.opacity=Math.max(0,1-scrollY/(innerHeight*.6))},{passive:true});
+// iPhone (ahorro de batería) puede frenar el autoplay: se reintenta con el primer toque
+const vid=document.querySelector(".bg");
+const go=()=>vid.play().catch(()=>{});
+go();["touchstart","click","scroll"].forEach(ev=>addEventListener(ev,go,{once:true,passive:true}));
+// Fuera del inicio el video se oculta (ahorra batería y no se ve en el rebote al final)
+const veil=$("veil");
+addEventListener("scroll",()=>{vid.classList.toggle("off",scrollY>innerHeight+40);veil.style.opacity=Math.min(.85,scrollY/innerHeight)},{passive:true});
+vid.addEventListener("canplay",go);document.addEventListener("visibilitychange",go);
+// Aparición de los bloques al ir bajando
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".t-anton,.t-play,.t-bebas,.cats,.why>div,.nosotros p,.nosotros .btn").forEach((el,i)=>{el.classList.add("rv");io.observe(el)});
+document.querySelectorAll(".why>div").forEach((el,i)=>el.style.transitionDelay=i*120+"ms");
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");gio.disconnect()}}),{threshold:.1});
+gio.observe($("grid"));
+// Botón de WhatsApp: se arrastra a cualquier lado; un toque simple abre el chat
 const fab=$("wafab");let drag=null,moved=false;
 fab.addEventListener("pointerdown",e=>{const r=fab.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,x:e.clientX,y:e.clientY};moved=false;fab.setPointerCapture(e.pointerId)});
 fab.addEventListener("pointermove",e=>{
@@ -69,28 +93,4 @@ function toast(){
  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),500)},6000);
 }
 setTimeout(()=>{toast();setInterval(toast,15000)},4000);
-render();smoothTo($("cats").getBoundingClientRect().top+scrollY-70,900)}};
-$("grid").onclick=e=>{const c=e.target.closest(".card");if(c)open(c.dataset.i)};
-$("grid").onkeydown=e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)open(c.dataset.i)}};
-$("close").onclick=()=>$("modal").hidden=true;
-$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").hidden=true};
-document.onkeydown=e=>{if(e.key==="Escape")$("modal").hidden=true};
-document.querySelectorAll(".wa").forEach(a=>a.href=wa("Hola! Quiero hacer una consulta."));
-// El video se va tapando: el contenido del hero se desvanece y el catálogo sube encima
-const hi=document.querySelector(".hero-in");
-addEventListener("scroll",()=>{hi.style.opacity=Math.max(0,1-scrollY/(innerHeight*.6))},{passive:true});
-// iPhone (ahorro de batería) puede frenar el autoplay: se reintenta con el primer toque
-const vid=document.querySelector(".bg");
-const go=()=>vid.play().catch(()=>{});
-go();["touchstart","click","scroll"].forEach(ev=>addEventListener(ev,go,{once:true,passive:true}));
-// Fuera del inicio el video se oculta (ahorra batería y no se ve en el rebote al final)
-const veil=$("veil");
-addEventListener("scroll",()=>{vid.classList.toggle("off",scrollY>innerHeight+40);veil.style.opacity=Math.min(.85,scrollY/innerHeight)},{passive:true});
-vid.addEventListener("canplay",go);document.addEventListener("visibilitychange",go);
-// Aparición de los bloques al ir bajando
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".t-anton,.t-play,.t-bebas,.cats,.why>div,.nosotros p,.nosotros .btn").forEach((el,i)=>{el.classList.add("rv");io.observe(el)});
-document.querySelectorAll(".why>div").forEach((el,i)=>el.style.transitionDelay=i*120+"ms");
-const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");gio.disconnect()}}),{threshold:.1});
-gio.observe($("grid"));
 render();

@@ -50,7 +50,6 @@ dl{margin:20px 0}dt{color:var(--g3);font-size:.8rem;margin-top:12px}
 .x{position:absolute;top:8px;right:14px;background:none;border:0;color:var(--b);font-size:2rem;cursor:pointer;z-index:2}
 :focus-visible{outline:2px solid var(--b);outline-offset:3px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.box{grid-template-columns:1fr}.box .ph{min-height:220px}.nav nav{display:none}}
-@media(prefers-reduced-motion:reduce){.track{animation:none}.box{animation:none}html{scroll-behavior:auto}}
 
 .bg::-webkit-media-controls,.bg::-webkit-media-controls-start-playback-button,.bg::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
 .bg.off{visibility:hidden}
@@ -71,7 +70,6 @@ footer{padding-bottom:80px}
 .pager button{width:46px;height:46px;border:1px solid var(--b);background:none;color:var(--b);font-size:1.2rem;cursor:pointer;border-radius:50%;transition:.2s}
 .pager button:hover:not(:disabled){background:var(--b);color:var(--n)}
 .pager button:disabled{opacity:.25;cursor:default}
-@media(prefers-reduced-motion:reduce){.rv,.hero-in>*,.checks li,.grid .card{opacity:1;transform:none;animation:none;transition:none}}
 
 .wafab{position:fixed;right:18px;bottom:22px;width:62px;height:62px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;z-index:90;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;animation:beat 2.6s ease-in-out infinite}
 .wafab svg{width:34px;height:34px;pointer-events:none}
@@ -85,4 +83,3 @@ footer{padding-bottom:80px}
 .toast small{color:var(--g3);font-size:.75rem}
 @keyframes tin{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 @keyframes tout{to{opacity:0;transform:translateX(-40px)}}
-@media(prefers-reduced-motion:reduce){.wafab{animation:none}.toast,.toast.out{animation:none}}
