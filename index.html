@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;1,500&family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav"><a href="#inicio" class="brand">RANDOM</a><nav><a href="#catalogo">Catálogo</a><a href="#elegirnos">Por qué elegirnos</a><a href="#nosotros">Nosotros</a></nav></header>
+
+<video class="bg" autoplay muted loop playsinline poster=""><source src="video.mp4" type="video/mp4"></video>
+
+<section class="hero" id="inicio">
+  <div class="hero-in">
+    <h1>Random<br>Creative<br>Studio</h1>
+    <p class="lead">Ropa hecha para que no pases desapercibido.</p>
+    <div class="btns"><a href="#catalogo" class="btn solid">Ver catálogo →</a><a href="#" class="btn line wa">Consultar</a></div>
+    <ul class="checks"><li>✓ 3 cuotas sin interés</li><li>⬡ Envío a todo el país</li></ul>
+  </div>
+</section>
+
+<main class="sheet">
+  <div class="marquee"><div class="track"><span>3 cuotas sin interés</span><span>Envíos a todo el país</span><span>Nuevos drops todas las semanas</span><span>3 cuotas sin interés</span><span>Envíos a todo el país</span><span>Nuevos drops todas las semanas</span><span>3 cuotas sin interés</span><span>Envíos a todo el país</span><span>Nuevos drops todas las semanas</span><span>3 cuotas sin interés</span><span>Envíos a todo el país</span><span>Nuevos drops todas las semanas</span></div></div>
+
+  <section id="catalogo" class="catalogo">
+    <h2 class="t-anton">Catálogo</h2>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="elegirnos" class="elegirnos">
+    <h2 class="t-play">Por qué elegirnos</h2>
+    <div class="why">
+      <div><h3>Diseño propio</h3><p>Cada prenda sale de nuestro estudio. No encontrás lo mismo en otro lado.</p></div>
+      <div><h3>Calidad que se nota</h3><p>Telas pesadas, costuras reforzadas y estampas que no se salen al lavar.</p></div>
+      <div><h3>Pagá como quieras</h3><p>3 cuotas sin interés y envíos a todo el país.</p></div>
+      <div><h3>Atención directa</h3><p>Hablás con nosotros por WhatsApp, sin vueltas.</p></div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="nosotros">
+    <h2 class="t-bebas">Nosotros</h2>
+    <p>Random Creative Studio nació de la idea de que la ropa también es una forma de crear. Diseñamos en pequeñas tiradas, sacamos drops nuevos todas las semanas y lo hacemos desde Argentina.</p>
+    <a href="#" class="btn solid wa">Escribinos por WhatsApp</a>
+  </section>
+  <footer>© Random Creative Studio</footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <button class="x" id="close" aria-label="Cerrar">×</button>
+    <div class="ph" id="m-ph"></div>
+    <div class="info">
+      <h3 id="m-name"></h3><p class="price" id="m-price"></p><p id="m-desc"></p>
+      <dl><dt>Talles</dt><dd id="m-sizes"></dd><dt>Material</dt><dd id="m-mat"></dd><dt>Cuidados</dt><dd id="m-care"></dd></dl>
+      <a class="btn solid" id="m-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
